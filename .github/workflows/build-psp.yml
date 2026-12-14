@@ -21,8 +21,10 @@ jobs:
           docker run --rm \
             -v "${GITHUB_WORKSPACE}:/source" \
             -w /source/drivesim \
+            -e PSPDEV=/usr/local/pspdev \
+            -e PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/pspdev/bin \
             pspdev/pspdev:latest \
-            sh -lc 'make clean && make'
+            sh -c 'echo "PSPDEV=$PSPDEV"; command -v psp-config; psp-config --pspsdk-path; make clean; make'
 
       - name: Check generated EBOOT
         run: test -s drivesim/EBOOT.PBP
